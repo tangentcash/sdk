@@ -279,7 +279,7 @@ export declare class RPC {
     static fetch<T>(policy: 'cache' | 'no-cache', method: string, args?: any[], preflightCache?: PreflightCallback): Promise<T | null>;
     static fetchAll<T>(callback: FetchAllCallback<T>): Promise<T[] | null>;
     static connectSocket(): Promise<boolean>;
-    static connectSocketInternal(): Promise<boolean>;
+    private static connectSocketInternal;
     static disconnectSocket(): Promise<boolean>;
     static applyValidator(validator: string | null): void;
     static applyImplementation(implementation: {

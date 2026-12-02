@@ -771,7 +771,7 @@ export class RPC {
       }
     });
   }
-  static async connectSocketInternal(): Promise<boolean> {
+  private static async connectSocketInternal(): Promise<boolean> {
     try {
       if (!this.validator) {
         if (!this.onValidatorLoad)
@@ -837,6 +837,10 @@ export class RPC {
   }
   static async disconnectSocket(): Promise<boolean> {
     this.status = ValidatorStatus.Offline;
+    if (this.awaitables.length > 0) {
+      [...this.awaitables].forEach((callback) => callback(false));
+      this.awaitables = [];
+    }
     for (let id in this.requests.pending) {
       const response = this.requests.pending.get(id);
       if (response != null)
