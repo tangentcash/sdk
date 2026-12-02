@@ -351,9 +351,9 @@ export declare class RPC {
     static getTransactionsByHash(hash: string, unrolling?: number): Promise<any[] | null>;
     static getTransactionByHash(hash: string, unrolling?: number): Promise<any | null>;
     static getMempoolPreattestations(offset: number, count: number, filters?: {
-        transactionIds: string[];
         addresses: string[];
-        memoAccounts: string[];
+        transactionId?: string;
+        memoAccount?: string;
     }): Promise<any | null>;
     static getMempoolTransactionByHash(hash: string): Promise<any | null>;
     static getWitnessAsset(asset: AssetId): Promise<any>;

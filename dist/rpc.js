@@ -832,7 +832,7 @@ class RPC {
         return this.fetch('cache', 'gettransactionbyhash', unrolling != null ? [hash, unrolling] : [hash]);
     }
     static getMempoolPreattestations(offset, count, filters) {
-        return this.fetch('no-cache', 'getmempoolpreattestations', filters ? [offset, count, filters.transactionIds.join(','), filters.addresses.join(','), filters.memoAccounts.join(',')] : [offset, count]);
+        return this.fetch('no-cache', 'getmempoolpreattestations', filters ? [offset, count, filters.transactionId || '', filters.addresses.join(','), filters.memoAccount || ''] : [offset, count]);
     }
     static getMempoolTransactionByHash(hash) {
         return this.fetch('cache', 'getmempooltransactionbyhash', [hash]);

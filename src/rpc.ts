@@ -1031,8 +1031,8 @@ export class RPC {
   static getTransactionByHash(hash: string, unrolling?: number): Promise<any | null> {
     return this.fetch('cache', 'gettransactionbyhash', unrolling != null ? [hash, unrolling] : [hash]);
   }
-  static getMempoolPreattestations(offset: number, count: number, filters?: { transactionIds: string[], addresses: string[], memoAccounts: string[] }): Promise<any | null> {
-    return this.fetch('no-cache', 'getmempoolpreattestations', filters ? [offset, count, filters.transactionIds.join(','), filters.addresses.join(','), filters.memoAccounts.join(',')] : [offset, count]);
+  static getMempoolPreattestations(offset: number, count: number, filters?: { addresses: string[], transactionId?: string, memoAccount?: string }): Promise<any | null> {
+    return this.fetch('no-cache', 'getmempoolpreattestations', filters ? [offset, count, filters.transactionId || '', filters.addresses.join(','), filters.memoAccount || ''] : [offset, count]);
   }
   static getMempoolTransactionByHash(hash: string): Promise<any | null> {
     return this.fetch('cache', 'getmempooltransactionbyhash', [hash]);
