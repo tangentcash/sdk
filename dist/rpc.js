@@ -867,7 +867,7 @@ class RPC {
     }
 }
 exports.RPC = RPC;
-RPC.validator = null;
+RPC.validator = 'p2p.tangent.cash';
 RPC.status = ValidatorStatus.Unknown;
 RPC.requests = {
     pending: new Map(),

@@ -589,7 +589,7 @@ export class EventResolver {
 }
 
 export class RPC {
-  static validator: string | null = null;
+  static validator: string | null = 'p2p.tangent.cash';
   static status: ValidatorStatus = ValidatorStatus.Unknown;
   static requests = {
     pending: new Map<string, { method: string, resolve: PromiseCallback } >(),
