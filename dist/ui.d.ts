@@ -6,7 +6,6 @@ export declare class UiUtil {
     static prefixes: Record<string, string>;
     static toAssetSymbol(asset: AssetId): string;
     static toAssetFallback(asset: AssetId): string;
-    static toAssetImage(asset: AssetId): string;
     static toTaggedAddress(tagAddress: string): {
         address: string;
         tag: string | null;

@@ -113,10 +113,6 @@ export class UiUtil {
   static toAssetFallback(asset: AssetId): string {
     return this.toAssetSymbol(asset).substring(0, 2);
   }
-  static toAssetImage(asset: AssetId): string {
-    const target = this.toAssetSymbol(asset);
-    return target.length > 0 && target != '?' ? '/cryptocurrency/' + target.toLowerCase() + '.svg' : '';
-  }
   static toTaggedAddress(tagAddress: string): { address: string, tag: string | null } {
     const [address, tag] = tagAddress.split('#');
     return { address: address, tag: tag || null };
