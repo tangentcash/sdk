@@ -19,7 +19,7 @@ class UiUtil {
         return this.toAssetSymbol(asset).substring(0, 2);
     }
     static toTaggedAddress(tagAddress) {
-        const [address, tag] = tagAddress.split('#');
+        const [address, tag] = tagAddress.toString().split('#');
         return { address: address, tag: tag || null };
     }
     static toTransactionType(type) {
@@ -34,20 +34,20 @@ class UiUtil {
         return null;
     }
     static toFunction(method) {
-        let prefix = 0;
-        while (prefix < method.length && (method[prefix] == '>' || method[prefix] == '@' || method[prefix] == '^'))
+        let prefix = 0, func = method.toString();
+        while (prefix < func.length && (func[prefix] == '>' || func[prefix] == '@' || func[prefix] == '^'))
             ++prefix;
-        method = method.substring(prefix);
-        let start = method.indexOf(' ');
+        func = func.substring(prefix);
+        let start = func.indexOf(' ');
         if (start != -1) {
-            while (start + 1 < method.length && !method[start].trim().length)
+            while (start + 1 < func.length && !func[start].trim().length)
                 ++start;
-            let end = method.indexOf('(', start);
+            let end = func.indexOf('(', start);
             if (end != -1) {
-                method = method.substring(start, end);
+                func = func.substring(start, end);
             }
         }
-        return method;
+        return func;
     }
     static toFunctionFlags(method) {
         const result = (flags) => ({
@@ -55,10 +55,10 @@ class UiUtil {
             requireRoute: (flags & 2) != 0,
             requireWithdraw: (flags & 4) != 0
         });
-        let flags = 0;
-        for (let offset = 0; offset < method.length; ++offset) {
+        let flags = 0, func = method.toString();
+        for (let offset = 0; offset < func.length; ++offset) {
             let bit = 0;
-            switch (method[offset]) {
+            switch (func[offset]) {
                 case '>':
                     bit = 1;
                     break;
@@ -87,9 +87,9 @@ class UiUtil {
         return method.length > 0 ? method[0].toUpperCase() + method.substring(1) : '';
     }
     static toSubscript(value) {
-        let result = '';
-        for (let i = 0; i < value.length; i++) {
-            const char = this.subscripts[value[i]];
+        let result = '', input = value.toString();
+        for (let i = 0; i < input.length; i++) {
+            const char = this.subscripts[input[i]];
             if (typeof char == 'string')
                 result += char;
         }
@@ -181,16 +181,17 @@ class UiUtil {
             return 'N/A';
         const numeric = bignumber_js_1.default.isBigNumber(value) ? value : new bignumber_js_1.default(value);
         const asset = new algorithm_1.AssetId();
-        asset.chain = numeric.eq(1) ? name : (name + 's');
+        asset.chain = numeric.eq(1) ? name.toString() : (name.toString() + 's');
         return this.toValue(asset, numeric, delta || false, false);
     }
     static toEllipsisText(size, value) {
         if (!value)
             return 'N/A';
-        else if (value.length <= size)
-            return value;
-        let start = value.substring(0, size);
-        return start + '...' + value.substring(Math.max(start.length, value.length - size));
+        const input = value.toString();
+        if (input.length <= size)
+            return input;
+        let start = input.substring(0, size);
+        return start + '...' + input.substring(Math.max(start.length, input.length - size));
     }
     static toHash(value, size) {
         return this.toEllipsisText(size || 16, value);
